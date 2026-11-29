@@ -1,4 +1,5 @@
 
+
 name: Build Amitabh Ji APK
 
 on:
@@ -7,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,6 +18,9 @@ jobs:
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK Licenses
+        run: yes | sdkmanager --licenses
 
       - name: Install SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -35,4 +40,3 @@ jobs:
         with:
           name: AmitabhJi-APK
           path: AmitabhJiGame/app/build/outputs/apk/debug/app-debug.apk
-          
